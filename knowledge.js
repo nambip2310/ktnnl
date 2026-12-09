@@ -1,5 +1,6 @@
 // File: knowledge.js
 // Hệ thống kiến thức đầy đủ 7 chương môn Kinh tế nguồn nhân lực (Giai đoạn 1)
+// Đã chuẩn hóa toàn bộ công thức với phân số và chỉ số dưới/trên HTML-CSS chạy 100% offline
 
 const KNOWLEDGE = [
   {
@@ -113,10 +114,26 @@ const KNOWLEDGE = [
       { term: "Cơ cấu dân số vàng", desc: "Tỷ số phụ thuộc chung dưới 50% (cứ 1 người phụ thuộc có từ 2 người trở lên trong độ tuổi lao động)." }
     ],
     formulas: [
-      { name: "Nguồn lao động", expr: "NLĐ = Dân số trong độ tuổi lao động - Người mất khả năng lao động", note: "Bao gồm cả người không có nhu cầu tìm kiếm việc làm (nguồn lao động dự trữ)." },
-      { name: "Lực lượng lao động (trong độ tuổi)", expr: "LLLĐ = Nguồn lao động - Người không có nhu cầu tìm kiếm việc làm", note: "Cũng bằng: Người có việc làm + Người thất nghiệp." },
-      { name: "Dân số không hoạt động kinh tế", expr: "DS KHĐKT = Tổng dân số - Tổng LLLĐ (gồm cả ngoài độ tuổi đang làm việc)", note: "Hoặc = Dưới tuổi LĐ + Trên tuổi LĐ - Ngoài tuổi đang làm việc + Mất sức LĐ + Dự trữ." },
-      { name: "Tỷ lệ tham gia lực lượng lao động", expr: "TLTG = (Lực lượng lao động / Dân số trưởng thành) × 100%", note: "Dân số trưởng thành thường tính từ đủ 15 tuổi trở lên." }
+      {
+        name: "Nguồn lao động",
+        exprHtml: `<span>NLĐ = Dân số trong độ tuổi lao động &minus; Người mất khả năng lao động</span>`,
+        noteHtml: `Bao gồm cả những người không có nhu cầu tìm kiếm việc làm (nguồn lao động dự trữ).`
+      },
+      {
+        name: "Lực lượng lao động (Dân số hoạt động kinh tế trong độ tuổi)",
+        exprHtml: `<span>LLLĐ = Nguồn lao động &minus; Người không có nhu cầu tìm kiếm việc làm</span>`,
+        noteHtml: `Cũng được tính bằng: <strong>Người có việc làm + Người thất nghiệp</strong>.`
+      },
+      {
+        name: "Dân số không hoạt động kinh tế",
+        exprHtml: `<span>DS<sub>KHĐKT</sub> = Tổng dân số &minus; Tổng LLLĐ</span>`,
+        noteHtml: `Hoặc: Dân số dưới tuổi lao động + Dân số trên tuổi lao động &minus; Người ngoài độ tuổi vẫn làm việc + Người mất khả năng lao động + Nguồn lao động dự trữ.`
+      },
+      {
+        name: "Tỷ lệ tham gia lực lượng lao động",
+        exprHtml: `<span>TLTG =</span> <span class="frac"><span class="num">Lực lượng lao động</span><span class="den">Dân số trưởng thành</span></span> <span>&times; 100%</span>`,
+        noteHtml: `Dân số trưởng thành thường được tính là dân số từ đủ 15 tuổi trở lên.`
+      }
     ],
     models: [
       { name: "Mối quan hệ Dân số – Nguồn nhân lực", desc: "Quy mô dân số quyết định quy mô NNL; cơ cấu dân số (tuổi, giới tính) quyết định cơ cấu NNL; phân bố dân số kéo theo phân bổ NNL và tác động hai chiều." }
@@ -159,7 +176,7 @@ const KNOWLEDGE = [
           "Trong những năm tới cần ưu tiên đào tạo lao động trình độ công nhân kỹ thuật để khắc phục tình trạng 'thừa thầy, thiếu thợ'.",
           "Nhu cầu bổ sung CNKT gồm 2 bộ phận: (1) Nhu cầu bổ sung để hoàn thành nhiệm vụ sản xuất và (2) Nhu cầu bổ sung để thay thế (bù đắp người nghỉ hưu, nghỉ việc, thuyên chuyển).",
           "Phương pháp tính nhu cầu CNKT chính xác nhất là Phương pháp tính theo lượng lao động hao phí.",
-          "Phương pháp chỉ số xác định nhu cầu CNKT căn cứ vào: số CNKT hiện có (N0), chỉ số thiết bị (Im), chỉ số ca làm việc (Ic) và chỉ số năng suất lao động kỳ kế hoạch (Iw).",
+          "Phương pháp chỉ số xác định nhu cầu CNKT căn cứ vào: số CNKT hiện có, chỉ số thiết bị, chỉ số ca làm việc và chỉ số năng suất lao động kỳ kế hoạch.",
           "Hình thức 1 – Kèm cặp trong sản xuất: tổ chức ngay tại nơi làm việc (người học nghe, nhìn người dạy làm việc → làm thử → giao việc hoàn toàn). Ưu điểm: thời gian ngắn, chi phí thấp, không cần xưởng trường/lớp học, đào tạo được nhiều người trong thời gian ngắn. Nhược điểm: học lý thuyết không có hệ thống; người dạy không chuyên có thể truyền cả thao tác không tiên tiến.",
           "Hình thức 2 – Tham gia các lớp cạnh doanh nghiệp: doanh nghiệp quy mô lớn (hoặc liên kết) tự tổ chức lớp học và trang thiết bị dành riêng cho học tập để sử dụng học viên sau đào tạo. Ưu điểm: học lý thuyết tương đối có hệ thống và gắn thực hành xưởng. Nhược điểm: thời gian đào tạo dài, đòi hỏi cơ sở vật chất riêng nên chỉ DN lớn mới làm được.",
           "Hình thức 3 – Cử đi học tại các trường dạy nghề: Ưu điểm là học viên học lý thuyết có hệ thống, bài bản. Nhược điểm là chi phí đào tạo lớn và thời gian đào tạo dài."
@@ -171,21 +188,37 @@ const KNOWLEDGE = [
       { term: "Nhu cầu bổ sung CNKT", desc: "Gồm nhu cầu bổ sung để hoàn thành nhiệm vụ sản xuất và nhu cầu bổ sung để thay thế." }
     ],
     formulas: [
-      { name: "Chỉ số ca làm việc bình quân của thiết bị", expr: "c = Tổng số ca làm việc thực tế của các máy / Tổng số máy", note: "Tổng số ca = Σ(Số máy làm k ca × k)." },
-      { name: "Phương pháp chỉ số (số CN cần thiết)", expr: "N_sx = N0 × Im × Ic / Iw", note: "Trong đó Im = M1/M0, Ic = c1/c0 (chú ý Im × Ic = Tổng ca kỳ KH / Tổng ca kỳ BC), Iw = 1 + % tăng NSLĐ." },
-      { name: "Phương pháp lượng lao động hao phí", expr: "N_sx = (Q1 × t1) / (T_qđ × K_ht)", note: "Q1 = Q0 × (1 + % tăng SL); t1 = t0 × (1 - % giảm hao phí); T_qđ = số ngày × số giờ/ngày; kết quả luôn làm tròn lên số nguyên." },
-      { name: "Tổng nhu cầu đào tạo CNKT", expr: "NC_đt = (N_sx - N0) + N_thay_thế", note: "N_thay_thế gồm số công nhân về hưu, nghỉ việc, thuyên chuyển." }
+      {
+        name: "Chỉ số ca làm việc bình quân của thiết bị",
+        exprHtml: `<span class="math-var">c</span> <span>=</span> <span class="frac"><span class="num">Tổng số ca làm việc thực tế của các máy</span><span class="den">Tổng số máy</span></span>`,
+        noteHtml: `Trong đó: Tổng số ca làm việc = &Sigma;(Số máy làm <i>k</i> ca &times; <i>k</i>).`
+      },
+      {
+        name: "Phương pháp chỉ số (số công nhân cần thiết)",
+        exprHtml: `<span><i class="math-var">N</i><sub>sx</sub> =</span> <span class="frac"><span class="num"><i class="math-var">N</i><sub>0</sub> &times; <i class="math-var">I</i><sub>m</sub> &times; <i class="math-var">I</i><sub>c</sub></span><span class="den"><i class="math-var">I</i><sub>w</sub></span></span>`,
+        noteHtml: `Trong đó: <i>I</i><sub>m</sub> = <i>M</i><sub>1</sub> / <i>M</i><sub>0</sub> (chỉ số thiết bị); <i>I</i><sub>c</sub> = <i>c</i><sub>1</sub> / <i>c</i><sub>0</sub> (chỉ số ca làm việc, chú ý <i>I</i><sub>m</sub> &times; <i>I</i><sub>c</sub> = Tổng số ca kỳ kế hoạch / Tổng số ca kỳ báo cáo); <i>I</i><sub>w</sub> = 1 + % tăng năng suất lao động.`
+      },
+      {
+        name: "Phương pháp lượng lao động hao phí",
+        exprHtml: `<span><i class="math-var">N</i><sub>sx</sub> =</span> <span class="frac"><span class="num"><i class="math-var">Q</i><sub>1</sub> &times; <i class="math-var">t</i><sub>1</sub></span><span class="den"><i class="math-var">T</i><sub>qđ</sub> &times; <i class="math-var">K</i><sub>ht</sub></span></span>`,
+        noteHtml: `Với <i>Q</i><sub>1</sub> = <i>Q</i><sub>0</sub> &times; (1 + % tăng sản lượng); <i>t</i><sub>1</sub> = <i>t</i><sub>0</sub> &times; (1 &minus; % giảm hao phí); <i>T</i><sub>qđ</sub> = Số ngày quy định &times; Số giờ/ngày; <i>K</i><sub>ht</sub> = Khả năng hoàn thành mức. Kết quả số công nhân luôn làm tròn lên số nguyên.`
+      },
+      {
+        name: "Tổng nhu cầu đào tạo công nhân kỹ thuật",
+        exprHtml: `<span>NC<sub>đt</sub> = (<i class="math-var">N</i><sub>sx</sub> &minus; <i class="math-var">N</i><sub>0</sub>) + <i class="math-var">N</i><sub>thay thế</sub></span>`,
+        noteHtml: `Trong đó: (<i>N</i><sub>sx</sub> &minus; <i>N</i><sub>0</sub>) là nhu cầu bổ sung để hoàn thành nhiệm vụ sản xuất; <i>N</i><sub>thay thế</sub> là số công nhân về hưu, nghỉ việc, thuyên chuyển.`
+      }
     ],
     models: [
       { name: "So sánh 3 hình thức đào tạo CNKT", desc: "Kèm cặp trong SX (nhanh, rẻ, không cần xưởng, lý thuyết không hệ thống) → Lớp cạnh DN (DN lớn, lý thuyết tương đối hệ thống, thời gian dài) → Trường dạy nghề (lý thuyết có hệ thống nhất, chi phí lớn, thời gian dài)." }
     ],
     examples: [
-      "600 máy làm 3 ca, 250 máy làm 2 ca, 150 máy làm 1 ca (tổng 1.000 máy) → c = (1800 + 500 + 150) / 1000 = 2,45.",
+      "600 máy làm 3 ca, 250 máy làm 2 ca, 150 máy làm 1 ca (tổng 1.000 máy) → c = (1.800 + 500 + 150) / 1.000 = 2,45.",
       "80.000 SP tăng 40% (112.000 SP), định mức 3h/SP giảm 10% (2,7h/SP), 274 ngày × 8h = 2.192h, hoàn thành mức 110% → N = 302.400 / (2.192 × 1,1) = 125,41 → 126 công nhân."
     ],
     examTips: [
-      "Mẹo tính nhanh Phương pháp chỉ số: Im × Ic rút gọn chính bằng (Tổng số ca năm kế hoạch) / (Tổng số ca năm báo cáo).",
-      "Đọc kỹ đề hỏi 'Số công nhân cần thiết hoàn thành nhiệm vụ sản xuất' (N_sx) hay 'Nhu cầu đào tạo' (N_sx - N0 + N_thay_thế).",
+      "Mẹo tính nhanh Phương pháp chỉ số: tích chỉ số thiết bị và chỉ số ca làm việc rút gọn chính bằng (Tổng số ca năm kế hoạch) / (Tổng số ca năm báo cáo).",
+      "Đọc kỹ đề hỏi 'Số công nhân cần thiết hoàn thành nhiệm vụ sản xuất' hay 'Nhu cầu đào tạo' (cần trừ số hiện có và cộng thêm số người về hưu, nghỉ việc).",
       "Nhớ chính xác 3 cụm từ về lý thuyết: Kèm cặp = không có hệ thống; Lớp cạnh DN = tương đối có hệ thống; Trường dạy nghề = có hệ thống."
     ],
     verifyNotes: []
@@ -247,14 +280,22 @@ const KNOWLEDGE = [
       { term: "Giá trị sản phẩm biên (VMPE)", desc: "Phần giá trị thay đổi do thuê thêm 1 người lao động khi các yếu tố đầu vào khác không đổi (VMPE = P × MPE)." }
     ],
     formulas: [
-      { name: "Điều kiện tối đa hóa lợi nhuận ngắn hạn", expr: "W = VMPE = P × MPE", note: "Thuê thêm lao động cho đến khi tiền lương bằng giá trị sản phẩm biên." },
-      { name: "Độ co giãn của cầu lao động", expr: "Ed = (% ΔL) / (% ΔW)  →  % ΔL = Ed × (% ΔW)", note: "|Ed| > 1: cầu co giãn; |Ed| < 1: cầu ít co giãn." }
+      {
+        name: "Điều kiện tối đa hóa lợi nhuận ngắn hạn",
+        exprHtml: `<span><i class="math-var">W</i> = VMPE = <i class="math-var">P</i> &times; MPE</span>`,
+        noteHtml: `Doanh nghiệp thuê thêm lao động cho đến khi mức tiền lương (<i>W</i>) bằng giá trị sản phẩm biên của lao động (VMPE).`
+      },
+      {
+        name: "Độ co giãn của cầu lao động theo tiền lương",
+        exprHtml: `<span><i class="math-var">E</i><sub>d</sub> =</span> <span class="frac"><span class="num">% &Delta;<i class="math-var">L</i></span><span class="den">% &Delta;<i class="math-var">W</i></span></span> <span>&rArr; % &Delta;<i class="math-var">L</i> = <i class="math-var">E</i><sub>d</sub> &times; (% &Delta;<i class="math-var">W</i>)</span>`,
+        noteHtml: `|<i>E</i><sub>d</sub>| &gt; 1: cầu lao động co giãn; |<i>E</i><sub>d</sub>| &lt; 1: cầu lao động ít co giãn; |<i>E</i><sub>d</sub>| = 0: hoàn toàn không co giãn.`
+      }
     ],
     models: [
       { name: "Mô hình Cung lao động Tân cổ điển", desc: "Tối ưu tại điểm tiếp xúc đường ngân sách và đường bàng quan; cân bằng giữa hiệu ứng thay thế và hiệu ứng thu nhập tạo ra đường cung cá nhân cong về sau." }
     ],
     examples: [
-      "Nếu Ed = -0,5 và tiền công tăng 10% → % ΔL = (-0,5) × 10% = -5% (việc làm giảm 5%)."
+      "Nếu hệ số co giãn cầu lao động bằng -0,5 và tiền công tăng 10% → % thay đổi việc làm = (-0,5) × 10% = -5% (việc làm giảm 5%)."
     ],
     examTips: [
       "Phân biệt cực kỹ: Đường cung cá nhân (cong dốc lên và cong về sau) vs. Đường cung thị trường (đường thẳng dốc lên).",
@@ -283,7 +324,7 @@ const KNOWLEDGE = [
         title: "Các chỉ tiêu đo lường năng suất lao động",
         points: [
           "Chỉ tiêu hiện vật: ưu điểm trực quan, không chịu ảnh hưởng của giá cả và các nhân tố khác; nhược điểm không thể cộng gộp hay so sánh giữa các sản phẩm khác nhau.",
-          "Chỉ tiêu hiện vật quy ước (quy đổi): khắc phục nhược điểm chỉ tiêu hiện vật bằng cách quy đổi các sản phẩm về một sản phẩm chuẩn theo hệ số quy đổi Ki = ti / t_chuẩn.",
+          "Chỉ tiêu hiện vật quy ước (quy đổi): khắc phục nhược điểm chỉ tiêu hiện vật bằng cách quy đổi các sản phẩm về một sản phẩm chuẩn theo tỷ số lượng lao động hao phí.",
           "Chỉ tiêu giá trị: phạm vi so sánh rộng rãi giữa các ngành, quốc gia; nhược điểm chịu ảnh hưởng biến động giá cả nên khi áp dụng phải loại trừ yếu tố giá cả.",
           "Chỉ tiêu thời gian lao động (lượng lao động hao phí): phản ánh trực tiếp mức tiết kiệm thời gian để sản xuất một đơn vị sản phẩm."
         ]
@@ -307,9 +348,21 @@ const KNOWLEDGE = [
       { term: "Cường độ lao động", desc: "Mức độ khẩn trương, căng thẳng của lao động trong một đơn vị thời gian." }
     ],
     formulas: [
-      { name: "Phần trăm tăng năng suất lao động theo thời gian hao phí", expr: "ΔW% = (t0 / t1 - 1) × 100%", note: "Năng suất tỷ lệ nghịch với thời gian hao phí. Ví dụ 10 phút → 7 phút: (10/7 - 1) × 100% = 42,86%." },
-      { name: "Năng suất lao động hiện vật quy đổi", expr: "W_qđ = Σ(Qi × Ki) / L   với Ki = ti / t_chuẩn", note: "Nếu tính NSLĐ bình quân giờ thì chia cho Tổng số giờ làm việc = L × Số ngày × Số giờ/ngày." },
-      { name: "Năng suất lao động theo giá trị", expr: "W_gt = Σ(Qi × Pi) / L", note: "Cần thống nhất đơn vị tiền tệ trước khi cộng." }
+      {
+        name: "Phần trăm tăng năng suất lao động theo thời gian hao phí",
+        exprHtml: `<span>&Delta;<i class="math-var">W</i>% =</span> <span>(</span><span class="frac"><span class="num"><i class="math-var">t</i><sub>0</sub></span><span class="den"><i class="math-var">t</i><sub>1</sub></span></span> <span>&minus; 1) &times; 100%</span>`,
+        noteHtml: `Năng suất lao động tỷ lệ nghịch với thời gian hao phí trên 1 sản phẩm. Ví dụ giảm từ 10 phút xuống 7 phút: (10/7 &minus; 1) &times; 100% = <strong>42,86%</strong>.`
+      },
+      {
+        name: "Năng suất lao động hiện vật quy ước (quy đổi)",
+        exprHtml: `<span><i class="math-var">W</i><sub>qđ</sub> =</span> <span class="frac"><span class="num">&Sigma;(<i class="math-var">Q</i><sub>i</sub> &times; <i class="math-var">K</i><sub>i</sub>)</span><span class="den"><i class="math-var">L</i></span></span> <span style="margin-left:10px;">với <i class="math-var">K</i><sub>i</sub> =</span> <span class="frac"><span class="num"><i class="math-var">t</i><sub>i</sub></span><span class="den"><i class="math-var">t</i><sub>chuẩn</sub></span></span>`,
+        noteHtml: `Nếu tính năng suất lao động bình quân giờ thì mẫu số là Tổng số giờ làm việc = <i>L</i> &times; Số ngày làm việc &times; Số giờ/ngày.`
+      },
+      {
+        name: "Năng suất lao động theo chỉ tiêu giá trị",
+        exprHtml: `<span><i class="math-var">W</i><sub>gt</sub> =</span> <span class="frac"><span class="num">&Sigma;(<i class="math-var">Q</i><sub>i</sub> &times; <i class="math-var">P</i><sub>i</sub>)</span><span class="den"><i class="math-var">L</i></span></span>`,
+        noteHtml: `Trong đó <i>Q</i><sub>i</sub> là sản lượng và <i>P</i><sub>i</sub> là đơn giá bán của từng loại sản phẩm (cần thống nhất đơn vị tiền tệ trước khi cộng).`
+      }
     ],
     models: [
       { name: "Bảng đối chiếu Tăng NSLĐ vs. Tăng CĐLĐ", desc: "Tăng NSLĐ: giảm giá trị 1 ĐV hàng hóa, giảm nhẹ lao động, không suy kiệt. Tăng CĐLĐ: giá trị 1 ĐV hàng hóa không đổi, tăng lượng lao động hao phí, quá mức gây suy kiệt." }
@@ -357,7 +410,7 @@ const KNOWLEDGE = [
           "Mức lương cơ sở: đến 01/01/2020 là 1.490.000 đồng/tháng; từ 01/07/2024 là 2.340.000 đồng/tháng. Khi Nhà nước tăng tiền lương cơ sở sẽ trực tiếp làm tăng chi tiêu thường xuyên của ngân sách nhà nước.",
           "Mức lương tối thiểu vùng năm 2020 (NĐ 90/2019/NĐ-CP, hiệu lực từ 01/01): Vùng I = 4.420.000đ, Vùng II = 3.920.000đ, Vùng III = 3.430.000đ, Vùng IV = 3.070.000đ.",
           "Mức lương tối thiểu vùng năm 2024 (NĐ 74/2024/NĐ-CP, hiệu lực từ 01/07/2024): Vùng I = 4.960.000đ, Vùng II = 4.410.000đ, Vùng III = 3.860.000đ, Vùng IV = 3.450.000đ.",
-          "Hệ số điều chỉnh tiền lương tối thiểu tăng thêm Kđc = K1 + K2: K1 (theo vùng) căn cứ vào quan hệ cung cầu lao động, giá thuê nhân công và giá cả sinh hoạt; K2 (theo ngành) căn cứ vào vị trí vai trò của từng ngành trong phát triển kinh tế và mức độ hấp dẫn của ngành trong thu hút lao động."
+          "Hệ số điều chỉnh tiền lương tối thiểu tăng thêm gồm K1 (theo vùng: quan hệ cung cầu lao động, giá thuê nhân công và giá cả sinh hoạt) và K2 (theo ngành: vị trí vai trò của từng ngành trong phát triển kinh tế và mức độ hấp dẫn của ngành trong thu hút lao động)."
         ]
       },
       {
@@ -375,13 +428,29 @@ const KNOWLEDGE = [
       { term: "Chế độ tiền lương cấp bậc", desc: "Văn bản quy định của Nhà nước làm căn cứ trả lương cho công nhân trực tiếp sản xuất." }
     ],
     formulas: [
-      { name: "Chỉ số tiền lương thực tế", expr: "I_tltt = I_tldn / I_gc", note: "Giá cả tăng gấp đôi (I_gc = 2) mà lương danh nghĩa không đổi → lương thực tế giảm một nửa." },
-      { name: "Hệ số điều chỉnh tiền lương tối thiểu tăng thêm", expr: "Kđc = K1 (vùng) + K2 (ngành)", note: "Chỉ gồm 2 thành phần vùng và ngành." },
-      { name: "Đơn giá sản phẩm", expr: "ĐG = L / M_sl = L × M_tg", note: "Mức sản lượng (M_sl) thấp → đơn giá sản phẩm (ĐG) tăng." },
-      { name: "Chia lương tập thể theo hệ số điều chỉnh", expr: "Hđc = Tổng quỹ lương SP / Tổng quỹ lương cấp bậc  →  TL_i = TL_cb(i) × Hđc", note: "Lương giờ tối thiểu = Lương tối thiểu chung / (26 ngày × 8 giờ = 208 giờ)." }
+      {
+        name: "Chỉ số tiền lương thực tế",
+        exprHtml: `<span><i class="math-var">I</i><sub>tltt</sub> =</span> <span class="frac"><span class="num"><i class="math-var">I</i><sub>tldn</sub></span><span class="den"><i class="math-var">I</i><sub>gc</sub></span></span>`,
+        noteHtml: `Trong đó <i>I</i><sub>tldn</sub> là chỉ số tiền lương danh nghĩa, <i>I</i><sub>gc</sub> là chỉ số giá cả. Nếu giá cả tăng gấp đôi (<i>I</i><sub>gc</sub> = 2) mà lương danh nghĩa không đổi thì lương thực tế giảm một nửa.`
+      },
+      {
+        name: "Hệ số điều chỉnh tiền lương tối thiểu tăng thêm",
+        exprHtml: `<span><i class="math-var">K</i><sub>đc</sub> = <i class="math-var">K</i><sub>1</sub> + <i class="math-var">K</i><sub>2</sub></span>`,
+        noteHtml: `Chỉ gồm 2 thành phần: <i>K</i><sub>1</sub> (hệ số điều chỉnh theo vùng) và <i>K</i><sub>2</sub> (hệ số điều chỉnh theo ngành).`
+      },
+      {
+        name: "Đơn giá sản phẩm",
+        exprHtml: `<span>ĐG =</span> <span class="frac"><span class="num"><i class="math-var">L</i></span><span class="den"><i class="math-var">M</i><sub>sl</sub></span></span> <span>= <i class="math-var">L</i> &times; <i class="math-var">M</i><sub>tg</sub></span>`,
+        noteHtml: `Mức sản lượng (<i>M</i><sub>sl</sub>) xây dựng thấp sẽ làm đơn giá sản phẩm (ĐG) tăng lên.`
+      },
+      {
+        name: "Chia lương tập thể theo phương pháp hệ số điều chỉnh",
+        exprHtml: `<span><i class="math-var">H</i><sub>đc</sub> =</span> <span class="frac"><span class="num">Tổng quỹ lương sản phẩm</span><span class="den">Tổng quỹ lương cấp bậc</span></span> <span>&rArr; TL<sub>i</sub> = TL<sub>cb, i</sub> &times; <i class="math-var">H</i><sub>đc</sub></span>`,
+        noteHtml: `Mức lương giờ tối thiểu = Lương tối thiểu chung / (26 ngày &times; 8 giờ = 208 giờ). Tiền lương cấp bậc của công nhân <i>i</i>: TL<sub>cb, i</sub> = Lương giờ tối thiểu &times; <i>K</i><sub>i</sub> &times; Số giờ thực tế.`
+      }
     ],
     models: [
-      { name: "Quy trình bài tập chia lương tập thể", desc: "Bước 1: Tính tổng mức lương giờ cấp bậc công việc → Bước 2: Tính đơn giá tập thể & Tổng quỹ lương SP → Bước 3: Tính lương cấp bậc từng công nhân và tổng quỹ lương cấp bậc → Bước 4: Tính Hđc và lương thực lĩnh từng người." }
+      { name: "Quy trình bài tập chia lương tập thể", desc: "Bước 1: Tính tổng mức lương giờ cấp bậc công việc → Bước 2: Tính đơn giá tập thể & Tổng quỹ lương SP → Bước 3: Tính lương cấp bậc từng công nhân và tổng quỹ lương cấp bậc → Bước 4: Tính hệ số điều chỉnh và lương thực lĩnh từng người." }
     ],
     examples: [
       "Công nhân A (lương ngày 120.000đ = 15.000đ/h × 120h = 1,8 triệu), B (30.000đ/h × 100h = 3 triệu), C (35.000đ/h × 110h = 3,85 triệu) → Tổng lương cấp bậc nhóm = 8,65 triệu đồng."
@@ -435,8 +504,16 @@ const KNOWLEDGE = [
       { term: "Thất nghiệp cơ cấu", desc: "Thất nghiệp phát sinh do sự không phù hợp giữa kỹ năng của người lao động với yêu cầu của cơ cấu ngành nghề mới, đòi hỏi phải đào tạo lại." }
     ],
     formulas: [
-      { name: "Tỷ lệ thất nghiệp", expr: "u = (Số người thất nghiệp / Lực lượng lao động) × 100%", note: "Mẫu số là Lực lượng lao động (= Có việc làm + Thất nghiệp), không phải tổng dân số." },
-      { name: "Số tháng hưởng trợ cấp thất nghiệp", expr: "3 tháng (cho 12–36 tháng đóng) + 1 tháng cho mỗi 12 tháng đóng thêm", note: "Tối đa không quá 12 tháng; số tháng lẻ chưa đủ 12 được bảo lưu." }
+      {
+        name: "Tỷ lệ thất nghiệp",
+        exprHtml: `<span><i class="math-var">u</i> =</span> <span class="frac"><span class="num">Số người thất nghiệp</span><span class="den">Lực lượng lao động</span></span> <span>&times; 100%</span>`,
+        noteHtml: `Mẫu số là <strong>Lực lượng lao động</strong> (= Người có việc làm + Người thất nghiệp), không chia cho tổng dân số.`
+      },
+      {
+        name: "Thời gian hưởng trợ cấp thất nghiệp tối đa",
+        exprHtml: `<span>3 tháng (đóng đủ 12–36 tháng) + 1 tháng cho mỗi 12 tháng đóng thêm</span>`,
+        noteHtml: `Tối đa không quá 12 tháng trợ cấp; số tháng đóng lẻ chưa đủ 12 tháng được bảo lưu cho lần hưởng tiếp theo.`
+      }
     ],
     models: [
       { name: "Cấu trúc thất nghiệp", desc: "Thất nghiệp thực tế = Thất nghiệp tự nhiên (Tạm thời + Cơ cấu) + Thất nghiệp chu kỳ." }

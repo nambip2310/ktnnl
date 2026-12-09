@@ -416,12 +416,50 @@
       margin-bottom: 10px;
     }
     .formula-expr {
-      font-family: "Cambria Math", "Times New Roman", serif;
-      font-size: 17px;
-      font-weight: 700;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      font-family: "Cambria Math", "STIX Two Math", "Times New Roman", serif;
+      font-size: 18px;
+      font-weight: 600;
       color: var(--primary);
-      margin: 4px 0;
+      margin: 8px 0 6px;
+      line-height: 1.45;
     }
+    .formula-note {
+      font-size: 14px;
+      color: var(--text-muted);
+      line-height: 1.65;
+    }
+    .frac {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      vertical-align: middle;
+      margin: 0 4px;
+      line-height: 1.25;
+    }
+    .frac .num {
+      padding: 0 6px 3px;
+      border-bottom: 1.8px solid currentColor;
+      text-align: center;
+    }
+    .frac .den {
+      padding: 3px 6px 0;
+      text-align: center;
+    }
+    .formula-expr sub, .formula-note sub {
+      font-size: 0.72em;
+      vertical-align: sub;
+      line-height: 0;
+    }
+    .formula-expr sup, .formula-note sup {
+      font-size: 0.72em;
+      vertical-align: super;
+      line-height: 0;
+    }
+    .math-var { font-style: italic; }
     .chapter-card {
       border: 1px solid var(--border);
       border-radius: var(--radius);
@@ -1128,8 +1166,8 @@
             ${ch.formulas.map(f => `
               <div class="formula-box">
                 <div style="font-weight:700;">${escapeHtml(f.name)}</div>
-                <div class="formula-expr">${escapeHtml(f.expr)}</div>
-                ${f.note ? `<div style="font-size:13.5px; color:var(--text-muted);">${escapeHtml(f.note)}</div>` : ""}
+                <div class="formula-expr">${f.exprHtml || escapeHtml(f.expr)}</div>
+                ${(f.noteHtml || f.note) ? `<div class="formula-note">${f.noteHtml || escapeHtml(f.note)}</div>` : ""}
               </div>
             `).join("")}
           </div>
