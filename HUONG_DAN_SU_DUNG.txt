@@ -1,0 +1,21 @@
+HƯỚNG DẪN SỬ DỤNG WEBSITE ÔN THI KINH TẾ NGUỒN NHÂN LỰC
+=======================================================
+
+1. CẤU TRÚC THƯ MỤC (3 TỆP ĐẶT CÙNG THƯ MỤC)
+- index.html     : Giao diện + toàn bộ logic ôn tập, thi thử, thống kê (không chứa dữ liệu)
+- knowledge.js   : Kiến thức tóm tắt 7 chương (biến const KNOWLEDGE)
+- questions.js   : Ngân hàng 232 câu hỏi đã chuẩn hóa Q001–Q232 (biến const QUESTIONS)
+
+2. CÁCH MỞ WEB (CHẠY 100% OFFLINE, KHÔNG CẦN SERVER)
+- Giải nén toàn bộ tệp on_thi_ktnnl_web.zip vào một thư mục trên máy tính hoặc điện thoại.
+- Nhấp đúp vào tệp index.html để mở trực tiếp bằng trình duyệt (Chrome, Edge, Safari, Firefox).
+- Lưu ý: Không tách lẻ index.html ra khỏi thư mục chứa knowledge.js và questions.js; nếu thiếu 1 trong 2 tệp dữ liệu, web sẽ hiện thông báo lỗi hướng dẫn cụ thể.
+
+3. CÁCH SAO LƯU & CHUYỂN THIẾT BỊ
+- Tiến trình học (kết quả từng câu, sổ tay lỗi sai, lịch sử thi thử, bài thi đang làm dở, chuỗi ngày học) được tự động lưu trong trình duyệt (localStorage).
+- Để sao lưu hoặc chuyển sang máy khác: vào mục "Cài đặt & Dữ liệu" → bấm "Xuất tiến trình (JSON)" để tải file sao lưu. Trên máy mới, vào cùng mục đó → bấm "Nhập tiến trình (JSON)" và chọn file vừa xuất.
+
+4. CHỈNH SỬA / BỔ SUNG DỮ LIỆU SAU NÀY
+- Thêm hoặc sửa câu hỏi: mở questions.js bằng Notepad / VS Code, chỉnh sửa trực tiếp trong mảng QUESTIONS.
+- Cập nhật tóm tắt kiến thức: mở knowledge.js và chỉnh sửa trong mảng KNOWLEDGE.
+- Hai câu gắn cờ answer_mismatch (Q171 và Q211) mặc định hiển thị kèm nhãn "Cần kiểm tra"; có thể bật ẩn trong mục "Cài đặt & Dữ liệu".
