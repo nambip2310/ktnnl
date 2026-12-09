@@ -411,55 +411,92 @@
     .formula-box {
       background: var(--surface-2);
       border-left: 4px solid var(--primary);
-      padding: 12px 14px;
-      border-radius: 8px;
-      margin-bottom: 10px;
+      padding: 14px 16px;
+      border-radius: 10px;
+      margin-bottom: 12px;
     }
     .formula-expr {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
-      gap: 6px;
-      font-family: "Cambria Math", "STIX Two Math", "Times New Roman", serif;
-      font-size: 18px;
+      gap: 6px 10px;
+      font-family: "Times New Roman", Georgia, "Liberation Serif", serif;
+      font-size: 18.5px;
       font-weight: 600;
       color: var(--primary);
-      margin: 8px 0 6px;
-      line-height: 1.45;
+      margin: 10px 0 8px;
+      line-height: 1.4;
     }
     .formula-note {
-      font-size: 14px;
+      font-size: 14.5px;
       color: var(--text-muted);
-      line-height: 1.65;
+      line-height: 1.85;
+    }
+    .math-group {
+      display: inline-flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 4px;
     }
     .frac {
       display: inline-flex;
       flex-direction: column;
       align-items: center;
+      justify-content: center;
       vertical-align: middle;
-      margin: 0 4px;
-      line-height: 1.25;
+      margin: 2px 4px;
+      line-height: 1.2;
     }
     .frac .num {
-      padding: 0 6px 3px;
-      border-bottom: 1.8px solid currentColor;
+      display: block;
+      padding: 0 7px 3px;
+      border-bottom: 1.7px solid currentColor;
       text-align: center;
     }
     .frac .den {
-      padding: 3px 6px 0;
+      display: block;
+      padding: 3px 7px 0;
       text-align: center;
     }
-    .formula-expr sub, .formula-note sub {
-      font-size: 0.72em;
-      vertical-align: sub;
-      line-height: 0;
+    .frac-sm {
+      font-family: "Times New Roman", Georgia, "Liberation Serif", serif;
+      font-size: 0.92em;
+      font-weight: 600;
+      margin: 0 3px;
+      color: var(--text);
     }
-    .formula-expr sup, .formula-note sup {
-      font-size: 0.72em;
-      vertical-align: super;
-      line-height: 0;
+    .frac-sm .num {
+      padding: 0 5px 2px;
+      border-bottom-width: 1.3px;
     }
-    .math-var { font-style: italic; }
+    .frac-sm .den {
+      padding: 2px 5px 0;
+    }
+    .big-paren {
+      font-size: 1.9em;
+      font-weight: 400;
+      line-height: 1;
+      vertical-align: middle;
+      margin: 0 1px;
+    }
+    .formula-expr sub, .formula-note sub, .rich-math sub {
+      font-size: 0.72em;
+      font-style: normal;
+      vertical-align: -0.22em;
+      line-height: 0;
+      margin-left: 1px;
+    }
+    .formula-expr sup, .formula-note sup, .rich-math sup {
+      font-size: 0.72em;
+      font-style: normal;
+      vertical-align: 0.42em;
+      line-height: 0;
+      margin-left: 1px;
+    }
+    .math-var {
+      font-family: "Times New Roman", Georgia, "Liberation Serif", serif;
+      font-style: italic;
+    }
     .chapter-card {
       border: 1px solid var(--border);
       border-radius: var(--radius);
@@ -572,7 +609,7 @@
     <aside class="sidebar">
       <div class="brand">
         <h1>Kinh tế NNL</h1>
-        <small>Hệ thống ôn thi trắc nghiệm</small>
+        <small>Hệ thống ôn thi trắc nghiệm · v2.0</small>
       </div>
       <button class="nav-btn active" data-view="dashboard" onclick="navigate('dashboard')">🏠 Trang chủ</button>
       <button class="nav-btn" data-view="knowledge" onclick="navigate('knowledge')">📘 Học kiến thức</button>
@@ -626,8 +663,8 @@
   </div>
 
   <!-- Nạp 2 tệp dữ liệu đặt cùng thư mục -->
-  <script src="knowledge.js"></script>
-  <script src="questions.js"></script>
+  <script src="knowledge.js?v=2"></script>
+  <script src="questions.js?v=2"></script>
 
   <script>
     /* =========================================================
@@ -748,6 +785,40 @@
         .replace(/</g, "&lt;")
         .replace(/>/g, "&gt;")
         .replace(/"/g, "&quot;");
+    }
+
+    // Tự động định dạng ký hiệu công thức (chỉ số dưới, biến toán học) an toàn trên văn bản thuần
+    function formatRichMath(str) {
+      let s = escapeHtml(str);
+      if (!s) return "";
+      const rules = [
+        [/\bN_?sx\b/g, '<i class="math-var">N</i><sub>sx</sub>'],
+        [/\bNC_?đt\b/g, 'NC<sub>đt</sub>'],
+        [/\bN_?thay_?thế\b/g, '<i class="math-var">N</i><sub>thay thế</sub>'],
+        [/\bT_?qđ\b/g, '<i class="math-var">T</i><sub>qđ</sub>'],
+        [/\bK_?ht\b/g, '<i class="math-var">K</i><sub>ht</sub>'],
+        [/\bW_?qđ\b/g, '<i class="math-var">W</i><sub>qđ</sub>'],
+        [/\bW_?gt\b/g, '<i class="math-var">W</i><sub>gt</sub>'],
+        [/\bI_?tltt\b/g, '<i class="math-var">I</i><sub>tltt</sub>'],
+        [/\bI_?tldn\b/g, '<i class="math-var">I</i><sub>tldn</sub>'],
+        [/\bI_?gc\b/g, '<i class="math-var">I</i><sub>gc</sub>'],
+        [/\bK_?đc\b/g, '<i class="math-var">K</i><sub>đc</sub>'],
+        [/\bH_?đc\b/g, '<i class="math-var">H</i><sub>đc</sub>'],
+        [/\bM_?sl\b/g, '<i class="math-var">M</i><sub>sl</sub>'],
+        [/\bM_?tg\b/g, '<i class="math-var">M</i><sub>tg</sub>'],
+        [/\bTL_?cb\b/g, 'TL<sub>cb</sub>'],
+        [/\bDS_?KHĐKT\b/g, 'DS<sub>KHĐKT</sub>'],
+        [/\bI_?m\b/g, '<i class="math-var">I</i><sub>m</sub>'],
+        [/\bI_?c\b/g, '<i class="math-var">I</i><sub>c</sub>'],
+        [/\bI_?w\b/g, '<i class="math-var">I</i><sub>w</sub>'],
+        [/\bE_?d\b/g, '<i class="math-var">E</i><sub>d</sub>'],
+        [/\b([NMmcQtK])([012])\b/g, '<i class="math-var">$1</i><sub>$2</sub>'],
+        [/\b([Kt])([ABCi])\b/g, '<i class="math-var">$1</i><sub>$2</sub>']
+      ];
+      for (const [re, rep] of rules) {
+        s = s.replace(re, rep);
+      }
+      return s;
     }
 
     function getAvailableQuestions() {
@@ -1140,7 +1211,7 @@
               <div style="margin-bottom:14px;">
                 <h4 style="color:var(--primary); margin-bottom:6px;">${escapeHtml(sec.id)} ${escapeHtml(sec.title)}</h4>
                 <ul style="padding-left:20px;">
-                  ${sec.points.map(p => `<li style="margin-bottom:4px;">${escapeHtml(p)}</li>`).join("")}
+                  ${sec.points.map(p => `<li class="rich-math" style="margin-bottom:4px;">${formatRichMath(p)}</li>`).join("")}
                 </ul>
               </div>
             `).join("")}
@@ -1153,7 +1224,7 @@
             <div style="display:flex; flex-direction:column; gap:10px;">
               ${ch.definitions.map(d => `
                 <div style="padding:10px 14px; background:var(--surface-2); border-radius:8px;">
-                  <strong>${escapeHtml(d.term)}:</strong> ${escapeHtml(d.desc)}
+                  <strong>${escapeHtml(d.term)}:</strong> <span class="rich-math">${formatRichMath(d.desc)}</span>
                 </div>
               `).join("")}
             </div>
@@ -1177,7 +1248,7 @@
           <div class="card">
             <div class="card-title">4. Mô hình & Lý thuyết</div>
             <ul style="padding-left:20px;">
-              ${ch.models.map(m => `<li style="margin-bottom:6px;"><strong>${escapeHtml(m.name)}:</strong> ${escapeHtml(m.desc)}</li>`).join("")}
+              ${ch.models.map(m => `<li class="rich-math" style="margin-bottom:6px;"><strong>${escapeHtml(m.name)}:</strong> ${formatRichMath(m.desc)}</li>`).join("")}
             </ul>
           </div>
         ` : ""}
@@ -1186,7 +1257,7 @@
           <div class="card">
             <div class="card-title">5. Ví dụ minh họa</div>
             <ul style="padding-left:20px;">
-              ${ch.examples.map(ex => `<li style="margin-bottom:6px;">${escapeHtml(ex)}</li>`).join("")}
+              ${ch.examples.map(ex => `<li class="rich-math" style="margin-bottom:8px; line-height:1.9;">${typeof ex === "object" && ex && ex.html ? ex.html : formatRichMath(ex)}</li>`).join("")}
             </ul>
           </div>
         ` : ""}
@@ -1195,7 +1266,7 @@
           <div class="card" style="border-left:4px solid var(--success);">
             <div class="card-title" style="color:var(--success);">6. Các ý hay ra thi</div>
             <ul style="padding-left:20px;">
-              ${ch.examTips.map(tip => `<li style="margin-bottom:6px;">${escapeHtml(tip)}</li>`).join("")}
+              ${ch.examTips.map(tip => `<li class="rich-math" style="margin-bottom:6px;">${formatRichMath(tip)}</li>`).join("")}
             </ul>
           </div>
         ` : ""}
@@ -1398,13 +1469,13 @@
             ${isCorrect ? "✓ Chính xác!" : `✗ Chưa đúng — Đáp án đúng là ${q.correct}`}
           </div>
           <h4>Vì sao ${q.correct} đúng:</h4>
-          <p style="font-size:14.5px; margin-bottom:10px;">${escapeHtml(q.explanation.why_correct)}</p>
+          <p class="rich-math" style="font-size:14.5px; margin-bottom:10px;">${formatRichMath(q.explanation.why_correct)}</p>
           <h4>Vì sao các phương án còn lại sai:</h4>
           <ul>
-            ${wrongKeys.map(k => `<li><strong>${k}:</strong> ${escapeHtml(q.explanation.why_wrong[k])}</li>`).join("")}
+            ${wrongKeys.map(k => `<li class="rich-math"><strong>${k}:</strong> ${formatRichMath(q.explanation.why_wrong[k])}</li>`).join("")}
           </ul>
           <div class="explain-meta">
-            <span><strong>Khái niệm cần nhớ:</strong> ${escapeHtml(q.explanation.key_concept)}</span>
+            <span class="rich-math"><strong>Khái niệm cần nhớ:</strong> ${formatRichMath(q.explanation.key_concept)}</span>
             <span><strong>Nguồn:</strong> ${escapeHtml(q.explanation.source)}</span>
           </div>
         </div>
